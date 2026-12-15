@@ -42,11 +42,8 @@ export default async function MosqueNearMePage({ searchParams }: MosqueNearMePag
   const initialStatus = params.status === 'all' ? 'all' : 'verified';
   const autoNearMe = params.nearMe === 'true' || params.nearMe === '1';
 
-  // Fetch all active mosques across enabled states without truncation (limit: 2500)
-  const { mosques } = await mosqueRepository.search({
-    status: 'all', // Pass all so user can toggle between verified or all in client
-    limit: 2500,
-  });
+  // Fetch all publishable mosques across enabled states without truncation
+  const mosques = await mosqueRepository.getAllPublishable();
 
   const publishableTotal = mosques.filter(m => m.dataStatus !== 'excluded').length;
   const verifiedTotal = mosques.filter(m => m.dataStatus === 'verified').length;

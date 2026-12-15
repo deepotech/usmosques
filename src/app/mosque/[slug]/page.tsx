@@ -67,8 +67,7 @@ interface MosqueDetailPageProps {
  * Generates static parameters for all public mosque entities using their canonical unique slugs.
  */
 export async function generateStaticParams() {
-  const { mosques } = await mosqueRepository.search({ status: 'all', limit: 3000 });
-  const publicMosques = mosques.filter(m => m.dataStatus !== 'excluded');
+  const publicMosques = await mosqueRepository.getAllPublishable();
   return publicMosques.map(m => ({ slug: m.slug }));
 }
 

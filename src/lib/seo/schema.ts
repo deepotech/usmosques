@@ -117,16 +117,14 @@ export function generateMosqueSchema(mosque: Mosque) {
     }));
   }
 
-  // Only include aggregate rating if real stars and reviewCount exist
-  if (mosque.rating && mosque.reviewCount) {
-    schema.aggregateRating = {
-      '@type': 'AggregateRating',
-      ratingValue: mosque.rating,
-      reviewCount: mosque.reviewCount,
-      bestRating: 5,
-      worstRating: 1,
-    };
-  }
+  // AggregateRating / Review snippet markup is intentionally omitted.
+  // Google's Review Snippet guidelines disallow review rich results for
+  // Mosque / Place entity types (error: "Type d'objet non valide pour le champ
+  // <parent_node>"). Self-serving directory reviews are also ineligible under
+  // Google's review rich snippet policies. Emitting this markup triggers GSC
+  // structured-data errors without any ranking benefit.
+  // If first-party reviews are added in the future, eligibility must be
+  // re-validated against Google's current guidelines before re-enabling.
 
   return schema;
 }

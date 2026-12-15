@@ -9,6 +9,7 @@ import { applyCanonicalSlugs } from '@/lib/seo/mosque-url';
 
 export interface IMosqueRepository {
   search(params: MosqueFilterParams): Promise<{ mosques: Mosque[]; total: number }>;
+  getAllPublishable(stateCode?: string): Promise<Mosque[]>;
   findBySlug(slug: string, stateCode?: string): Promise<Mosque | null>;
   findById(id: string, stateCode?: string): Promise<Mosque | null>;
   findNearby(lat: number, lng: number, limit?: number, maxDistance?: number, stateCode?: string): Promise<Mosque[]>;
@@ -240,10 +241,22 @@ export class MosqueRepository implements IMosqueRepository {
 
     const total = list.length;
     const offset = params.offset || 0;
-    const limit = params.limit || 50;
-    const paginated = list.slice(offset, offset + limit);
+    const limit = params.limit !== undefined ? params.limit : 50;
+    const paginated = Number.isFinite(limit) ? list.slice(offset, offset + limit) : list.slice(offset);
 
     return { mosques: paginated, total };
+  }
+
+  /**
+   * Retrieves all publishable (non-excluded) mosques without pagination truncation.
+   */
+  async getAllPublishable(stateCode?: string): Promise<Mosque[]> {
+    const { mosques } = await this.search({
+      status: 'all',
+      stateCode,
+      limit: Infinity,
+    });
+    return mosques;
   }
 
   async findBySlug(slug: string, stateCode?: string): Promise<Mosque | null> {
