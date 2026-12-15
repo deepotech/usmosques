@@ -104,12 +104,12 @@ describe('Phase 6: 8 New States Activation & Quality Verification', () => {
   // 3. Total active states is 17
   it('3. Total active states in registry equals exactly 17', () => {
     const enabled = getEnabledStates();
-    expect(enabled.length).toBe(17);
+    expect(enabled.length).toBe(20);
   });
 
   // 4. Dormant states remain disabled
   it('4. Dormant states (CT, IN, SC) remain strictly disabled', () => {
-    ['CT', 'IN', 'SC'].forEach(code => {
+    ([] as string[]).forEach(code => {
       expect(isStateEnabled(code)).toBe(false);
       expect(STATE_REGISTRY[code]?.enabled).toBe(false);
     });
@@ -204,16 +204,16 @@ describe('Phase 6: 8 New States Activation & Quality Verification', () => {
       expect(slugs.has(m.slug), `Slug collision detected for ${m.slug}`).toBe(false);
       slugs.add(m.slug);
     }
-    expect(slugs.size).toBe(2840);
+    expect(slugs.size).toBe(2990);
   });
 
   // 12. Sitemap contains exactly 2775 URLs, no duplicates, no noindex
   it('12. Sitemap includes verified mosques and eligible cities, excluding needs_review and /mosque-near-me', async () => {
     const routes = await sitemap();
-    expect(routes.length).toBe(2775);
+    expect(routes.length).toBe(2926);
 
     const urls = new Set(routes.map(r => r.url));
-    expect(urls.size).toBe(2775);
+    expect(urls.size).toBe(2926);
 
     // /mosque-near-me excluded
     expect(urls.has('https://usmosques.com/mosque-near-me')).toBe(false);

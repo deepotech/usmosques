@@ -50,6 +50,12 @@ export class MosqueRepository implements IMosqueRepository {
     this.registerProvider(new GenericStateProvider('AZ'));
     this.registerProvider(new GenericStateProvider('MA'));
     this.registerProvider(new GenericStateProvider('MN'));
+    // Phase 51B: South Carolina
+    this.registerProvider(new GenericStateProvider('SC'));
+    // Phase 51C: Indiana
+    this.registerProvider(new GenericStateProvider('IN'));
+    // Phase 51D: Connecticut
+    this.registerProvider(new GenericStateProvider('CT'));
   }
 
   private invalidateCanonicalIndex(): void {

@@ -13,18 +13,18 @@ describe('Phase 49 — Remove Mosque Data Truncation Safely', () => {
 
     expect(allPublishable.length).toBeGreaterThan(2500);
     expect(allPublishable.length).toBe(total);
-    expect(allPublishable.length).toBe(2840);
+    expect(allPublishable.length).toBe(2990);
     expect(allPublishable.every(m => m.dataStatus !== 'excluded')).toBe(true);
   });
 
   it('2. search({ limit: Infinity }) returns all matching records while default search remains paginated at 50', async () => {
     const defaultResult = await mosqueRepository.search({ status: 'all' });
     expect(defaultResult.mosques.length).toBe(50);
-    expect(defaultResult.total).toBe(2840);
+    expect(defaultResult.total).toBe(2990);
 
     const unboundedResult = await mosqueRepository.search({ status: 'all', limit: Infinity });
     expect(unboundedResult.mosques.length).toBe(unboundedResult.total);
-    expect(unboundedResult.mosques.length).toBe(2840);
+    expect(unboundedResult.mosques.length).toBe(2990);
   });
 
   it('3. State scoping and enabled-state restrictions remain enforced', async () => {
@@ -32,7 +32,7 @@ describe('Phase 49 — Remove Mosque Data Truncation Safely', () => {
     const allPublishable = await mosqueRepository.getAllPublishable();
 
     expect(allPublishable.every(m => enabledCodes.has(m.stateCode))).toBe(true);
-    expect(allPublishable.some(m => ['CT', 'IN', 'SC', 'TN', 'WA'].includes(m.stateCode))).toBe(false);
+    expect(allPublishable.some(m => ['TN', 'WA'].includes(m.stateCode))).toBe(false);
 
     const caOnly = await mosqueRepository.getAllPublishable('CA');
     expect(caOnly.length).toBe(399);
@@ -68,7 +68,7 @@ describe('Phase 49 — Remove Mosque Data Truncation Safely', () => {
   it('6. needs_review records retain noindex, follow and stay excluded from sitemap', async () => {
     const allPublishable = await mosqueRepository.getAllPublishable();
     const needsReview = allPublishable.filter(m => m.dataStatus === 'needs_review');
-    expect(needsReview.length).toBe(191);
+    expect(needsReview.length).toBe(197);
 
     const sampleMeta = await generateMosqueMetadata({
       params: Promise.resolve({ slug: needsReview[0].slug }),

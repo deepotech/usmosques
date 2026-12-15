@@ -244,10 +244,10 @@ export const STATE_REGISTRY: Record<string, StateConfig> = {
     slug: 'connecticut',
     timezone: 'America/New_York',
     timezones: ['America/New_York'],
-    enabled: false,
-    finderEnabled: false,
-    seoEnabled: false,
-    datasetPath: 'Connecticut – over 62 mosques.json',
+    enabled: true, // Activated in Phase 51D
+    finderEnabled: true,
+    seoEnabled: true,
+    datasetPath: 'data/raw/connecticut.json',
     bounds: { minLat: 40.9, maxLat: 42.1, minLng: -73.8, maxLng: -71.7 },
   },
   IN: {
@@ -256,10 +256,10 @@ export const STATE_REGISTRY: Record<string, StateConfig> = {
     slug: 'indiana',
     timezone: 'America/Indiana/Indianapolis',
     timezones: ['America/Indiana/Indianapolis', 'America/Chicago'],
-    enabled: false,
-    finderEnabled: false,
-    seoEnabled: false,
-    datasetPath: 'Indiana – around 57 mosques.json',
+    enabled: true, // Activated in Phase 51C
+    finderEnabled: true,
+    seoEnabled: true,
+    datasetPath: 'data/raw/indiana.json',
     bounds: { minLat: 37.7, maxLat: 41.8, minLng: -88.1, maxLng: -84.7 },
   },
   SC: {
@@ -268,10 +268,10 @@ export const STATE_REGISTRY: Record<string, StateConfig> = {
     slug: 'south-carolina',
     timezone: 'America/New_York',
     timezones: ['America/New_York'],
-    enabled: false,
-    finderEnabled: false,
-    seoEnabled: false,
-    datasetPath: 'South Carolina – at least 30 mosques.json',
+    enabled: true, // Activated in Phase 51B
+    finderEnabled: true,
+    seoEnabled: true,
+    datasetPath: 'data/raw/south-carolina.json',
     bounds: { minLat: 32.0, maxLat: 35.3, minLng: -83.4, maxLng: -78.5 },
   },
 };

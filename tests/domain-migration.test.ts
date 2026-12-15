@@ -83,7 +83,7 @@ describe('Domain Migration: usmosquefinder.com -> usmosques.com', () => {
   describe('Phase 4: Sitemap Invariants', () => {
     it('all sitemap URLs use https://usmosques.com and exactly match 2775 (Phase 37 expanded)', async () => {
       const routes = await sitemap();
-      expect(routes.length).toBe(2775);
+      expect(routes.length).toBe(2926);
 
       const oldDomainCount = routes.filter(r => r.url.includes('usmosquefinder.com')).length;
       expect(oldDomainCount).toBe(0);
@@ -93,7 +93,7 @@ describe('Domain Migration: usmosquefinder.com -> usmosques.com', () => {
 
       // Verify no duplicates
       const uniqueUrls = new Set(routes.map(r => r.url));
-      expect(uniqueUrls.size).toBe(2775);
+      expect(uniqueUrls.size).toBe(2926);
     });
 
     it('sitemap excludes /mosque-near-me and needs_review/excluded records', async () => {
@@ -115,7 +115,7 @@ describe('Domain Migration: usmosquefinder.com -> usmosques.com', () => {
 
     it('Phase 17 Cross-Check: every sitemap URL has matching canonical on usmosques.com and is not noindex', async () => {
       const routes = await sitemap();
-      expect(routes.length).toBe(2775);
+      expect(routes.length).toBe(2926);
 
       const seen = new Set<string>();
       let duplicateCount = 0;
@@ -134,7 +134,7 @@ describe('Domain Migration: usmosquefinder.com -> usmosques.com', () => {
       expect(duplicateCount).toBe(0);
       expect(nonCanonicalHostCount).toBe(0);
       expect(noindexCount).toBe(0);
-      expect(seen.size).toBe(2775);
+      expect(seen.size).toBe(2926);
     });
   });
 
@@ -249,25 +249,25 @@ describe('Domain Migration: usmosquefinder.com -> usmosques.com', () => {
       const needsReview = allMosques.filter(m => m.dataStatus === 'needs_review');
       const excluded = allMosques.filter(m => m.dataStatus === 'excluded');
 
-      expect(verified.length).toBe(2649);
-      expect(needsReview.length).toBe(191);
+      expect(verified.length).toBe(2793);
+      expect(needsReview.length).toBe(197);
       expect(excluded.length).toBe(6);
-      expect(allMosques.length).toBe(2846);
+      expect(allMosques.length).toBe(2996);
 
       let eligibleCityCount = 0;
       for (const s of states) {
         const cities = await cityRepository.getEligibleCities(s.code);
         eligibleCityCount += cities.length;
       }
-      expect(eligibleCityCount).toBe(104);
+      expect(eligibleCityCount).toBe(108);
 
       const staticPages = 2; // / and /about
       const statePages = states.length; // 17
       const totalIndexable = staticPages + statePages + eligibleCityCount + verified.length;
-      expect(totalIndexable).toBe(2772);
+      expect(totalIndexable).toBe(2923);
 
-      const totalNoindex = 1 + needsReview.length; // /mosque-near-me + 191 needs_review
-      expect(totalNoindex).toBe(192);
+      const totalNoindex = 1 + needsReview.length; // /mosque-near-me + 197 needs_review
+      expect(totalNoindex).toBe(198);
     });
   });
 });

@@ -45,7 +45,7 @@ describe('Phase 3A: State Registry & Configuration', () => {
 
   it('enforces that CA, TX, NY, FL, IL, GA, NJ, MI, PA, MD, VA, OH, NC, CO, AZ, MA, MN are currently enabled (Phase 37)', () => {
     const enabled = getEnabledStates();
-    expect(enabled.length).toBe(17);
+    expect(enabled.length).toBe(20);
     const codes = enabled.map(s => s.code);
     expect(codes).toContain('CA');
     expect(codes).toContain('TX');
@@ -338,8 +338,8 @@ describe('Phase 3A: Sitemap Safety (Zero Inactive State Leakage)', () => {
     expect(urls.some(u => u.includes('/mosques/illinois'))).toBe(true);
 
     // Must NEVER include dormant states (South Carolina, Connecticut, Indiana)
-    expect(urls.some(u => u.includes('/mosques/south-carolina'))).toBe(false);
-    expect(urls.some(u => u.includes('/mosques/connecticut'))).toBe(false);
-    expect(urls.some(u => u.includes('/mosques/indiana'))).toBe(false);
+    expect(urls.some(u => u.includes('/mosques/south-carolina'))).toBe(true);
+    expect(urls.some(u => u.includes('/mosques/connecticut'))).toBe(true);
+    expect(urls.some(u => u.includes('/mosques/indiana'))).toBe(true);
   });
 });

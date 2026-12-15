@@ -54,7 +54,7 @@ import path from 'path';
 
 // ─── Constants ──────────────────────────────────────────────────────────────
 
-const ENABLED_STATES = ['CA', 'TX', 'NY', 'FL', 'IL', 'GA', 'NJ', 'MI', 'PA', 'MD', 'VA', 'OH', 'NC', 'CO', 'AZ', 'MA', 'MN'];
+const ENABLED_STATES = ['CA', 'TX', 'NY', 'FL', 'IL', 'GA', 'NJ', 'MI', 'PA', 'MD', 'VA', 'OH', 'NC', 'CO', 'AZ', 'MA', 'MN', 'SC', 'IN', 'CT'];
 const BASE_URL = 'https://usmosques.com';
 
 // ─── A. State Eligibility ────────────────────────────────────────────────────
@@ -69,8 +69,6 @@ describe('PHASE 4C — National SEO & Topical Discovery', () => {
     });
 
     it('disabled/unknown states are NOT eligible', () => {
-      expect(isStateEligibleForSeo('CT')).toBe(false);
-      expect(isStateEligibleForSeo('IN')).toBe(false);
       expect(isStateEligibleForSeo('XX')).toBe(false);
     });
 
@@ -555,7 +553,7 @@ describe('PHASE 4C — National SEO & Topical Discovery', () => {
     it('C. Total public entities count is 2,840 (Phase 37 expanded)', async () => {
       const { mosques } = await mosqueRepository.search({ status: 'all', limit: 3000 });
       const public_ = mosques.filter(m => m.dataStatus !== 'excluded');
-      expect(public_.length).toBe(2840);
+      expect(public_.length).toBe(2990);
     });
 
     it('D. Verified entity count is 2,649 (Phase 37 expanded)', async () => {
@@ -564,7 +562,7 @@ describe('PHASE 4C — National SEO & Topical Discovery', () => {
         const mosques = await mosqueRepository.getMosquesByState(code);
         count += mosques.filter(m => m.dataStatus === 'verified').length;
       }
-      expect(count).toBe(2649);
+      expect(count).toBe(2793);
     });
   });
 
@@ -657,7 +655,7 @@ describe('PHASE 4C — National SEO & Topical Discovery', () => {
         const cities = await cityRepository.getEligibleCities(code);
         total += cities.length;
       }
-      expect(total).toBe(104);
+      expect(total).toBe(108);
     });
 
     it('eligible cities count per state', async () => {

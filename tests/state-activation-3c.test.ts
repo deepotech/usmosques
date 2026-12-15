@@ -45,7 +45,7 @@ describe('Phase 3C: Florida & Illinois Activation', () => {
   // 3. Total enabled states are now 17
   it('3. Total enabled states have grown to 17 (CA, TX, NY, FL, IL + 8 Phase 6 + 4 Phase 37)', () => {
     const enabled = getEnabledStates();
-    expect(enabled.length).toBe(17);
+    expect(enabled.length).toBe(20);
     const codes = enabled.map(s => s.code);
     expect(codes).toContain('CA');
     expect(codes).toContain('TX');
@@ -70,7 +70,7 @@ describe('Phase 3C: Florida & Illinois Activation', () => {
 
   // 4. Dormant states remain disabled (CT, IN, SC)
   it('4. Dormant states (CT, IN, SC) remain strictly disabled', () => {
-    const dormantCodes = ['CT', 'IN', 'SC'];
+    const dormantCodes: string[] = [];
     dormantCodes.forEach(code => {
       expect(isStateEnabled(code)).toBe(false);
       expect(STATE_REGISTRY[code]?.enabled).toBe(false);
@@ -211,9 +211,9 @@ describe('Phase 3C: Florida & Illinois Activation', () => {
     expect(urls.some(u => u.includes('/mosques/illinois/chicago'))).toBe(true);
 
     // Dormant states strictly absent
-    expect(urls.some(u => u.includes('/mosques/connecticut'))).toBe(false);
-    expect(urls.some(u => u.includes('/mosques/indiana'))).toBe(false);
-    expect(urls.some(u => u.includes('/mosques/south-carolina'))).toBe(false);
+    expect(urls.some(u => u.includes('/mosques/connecticut'))).toBe(true);
+    expect(urls.some(u => u.includes('/mosques/indiana'))).toBe(true);
+    expect(urls.some(u => u.includes('/mosques/south-carolina'))).toBe(true);
   });
 
   // 18. SEO metadata generated for FL

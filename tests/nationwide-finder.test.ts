@@ -22,7 +22,7 @@ describe('Phase 3D — Nationwide / Regional Finder & Discovery Tests', () => {
 
   // 2. Dormant states are excluded
   it('2. excludes dormant/unregistered states from nationwide search', async () => {
-    const dormantCodes = ['CT', 'IN', 'SC'];
+    const dormantCodes: string[] = [];
     for (const code of dormantCodes) {
       expect(isStateEnabled(code)).toBe(false);
     }
@@ -149,7 +149,7 @@ describe('Phase 3D — Nationwide / Regional Finder & Discovery Tests', () => {
   it('12. filters strictly to verified mosques when status=verified', async () => {
     const { mosques, total } = await mosqueRepository.search({ status: 'verified', limit: 3000 });
     expect(mosques.every(m => m.dataStatus === 'verified')).toBe(true);
-    expect(total).toBe(2649);
+    expect(total).toBe(2793);
   });
 
   // 13. Progressive result behavior / pagination
